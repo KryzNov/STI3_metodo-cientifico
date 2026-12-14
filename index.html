@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#233c7b">
+  <title>Laboratorio del método científico · Taller de investigación</title>
+  <meta name="description" content="Recorre las etapas del método científico: observa, pregunta, propone una hipótesis, diseña un experimento, analiza los datos y concluye.">
+  <link rel="preload" href="fonts/lato-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/datos.js"></script>
+  <script defer src="js/comun.js"></script>
+  <script defer src="js/laboratorio.js"></script>
+  <script defer src="js/ordenar.js"></script>
+  <script defer src="js/clasificar.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#actividad">Saltar a la actividad</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <path d="M15 5h10M17 5v10L7.5 31.5A3 3 0 0 0 10.1 36h19.8a3 3 0 0 0 2.6-4.5L23 15V5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M11.6 25h16.8l3.2 6.2A2 2 0 0 1 29.8 34H10.2a2 2 0 0 1-1.8-2.8z" fill="#f6a62e"/>
+          <circle cx="17" cy="29" r="1.6" fill="#233c7b"/><circle cx="23" cy="27.5" r="1.2" fill="#233c7b"/>
+        </svg>
+        <div>
+          <h1>Laboratorio del método científico</h1>
+          <p class="brand-sub">Taller de investigación · Fundamentos de investigación</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="actividad" tabindex="-1">
+    <section class="toolbar" aria-label="Partes de la actividad">
+      <div class="wrap">
+        <div class="tabs" role="tablist" aria-label="Partes de la actividad">
+          <button class="tab" role="tab" id="tab-lab" aria-controls="panel-lab" aria-selected="true" type="button">1 · Investiga un caso</button>
+          <button class="tab" role="tab" id="tab-ord" aria-controls="panel-ord" aria-selected="false" tabindex="-1" type="button">2 · Ordena las etapas</button>
+          <button class="tab" role="tab" id="tab-cls" aria-controls="panel-cls" aria-selected="false" tabindex="-1" type="button">3 · Clasifica enunciados</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap content">
+      <!-- ================= 1 · Investiga un caso ================= -->
+      <section class="panel" id="panel-lab" role="tabpanel" aria-labelledby="tab-lab">
+        <div class="selector">
+          <span class="field-label" id="casos-label">Caso <span class="progreso" id="lab-progreso"></span></span>
+          <div class="casos" id="lab-casos" role="group" aria-labelledby="casos-label"></div>
+        </div>
+
+        <ol class="pasos" id="lab-pasos" aria-label="Etapas de la investigación"></ol>
+
+        <div class="lab-layout">
+          <aside class="card bitacora" aria-labelledby="lab-titulo">
+            <p class="kicker">El caso</p>
+            <h2 id="lab-titulo">—</h2>
+            <p class="escena" id="lab-escena"></p>
+            <h3 class="bit-h">Bitácora</h3>
+            <dl class="bit" id="lab-bitacora"></dl>
+          </aside>
+
+          <section class="card paso" id="lab-paso" aria-live="polite" tabindex="-1"></section>
+        </div>
+      </section>
+
+      <!-- ================= 2 · Ordena las etapas ================= -->
+      <section class="panel" id="panel-ord" role="tabpanel" aria-labelledby="tab-ord" hidden>
+        <div class="selector">
+          <span class="field-label" id="rondas-label">Ronda <span class="progreso" id="ord-progreso"></span></span>
+          <div class="casos" id="ord-rondas" role="group" aria-labelledby="rondas-label"></div>
+        </div>
+
+        <section class="card ord-card" aria-labelledby="ord-titulo">
+          <div>
+            <p class="kicker" id="ord-kicker"></p>
+            <h2 id="ord-titulo"></h2>
+            <p class="instr" id="ord-instr"></p>
+          </div>
+
+          <div class="ord-layout">
+            <div class="field">
+              <span class="field-label">Tarjetas</span>
+              <div class="banco" id="ord-banco" aria-label="Tarjetas por acomodar"></div>
+            </div>
+            <div class="field">
+              <span class="field-label">Tu orden</span>
+              <ol class="ranuras" id="ord-ranuras"></ol>
+            </div>
+          </div>
+
+          <div class="acciones">
+            <button class="btn btn-ghost-dark" id="ord-reiniciar" type="button">Revolver de nuevo</button>
+            <button class="btn btn-ghost-dark" id="ord-solucion" type="button">Ver solución</button>
+            <button class="btn btn-primary" id="ord-comprobar" type="button">
+              Comprobar
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="resultado" id="ord-resultado" hidden tabindex="-1">
+            <p class="veredicto" id="ord-veredicto"></p>
+            <p class="note" id="ord-nota"></p>
+            <button class="btn btn-primary" id="ord-siguiente" type="button" hidden>Siguiente ronda</button>
+          </div>
+        </section>
+      </section>
+
+      <!-- ================= 3 · Clasifica enunciados ================= -->
+      <section class="panel" id="panel-cls" role="tabpanel" aria-labelledby="tab-cls" hidden>
+        <div class="cls-layout">
+          <section class="card cls-juego" id="cls-juego" aria-labelledby="cls-num">
+            <div class="reto-barra">
+              <p class="reto-num" id="cls-num"></p>
+              <p class="reto-score">Puntos: <span id="cls-score">0</span> · Racha: <span id="cls-racha">0</span></p>
+            </div>
+            <ol class="puntos" id="cls-puntos" aria-label="Avance"></ol>
+            <p class="instr">¿Qué es este enunciado? Arrastra la tarjeta a su categoría o toca la categoría.</p>
+            <div class="cls-carta" id="cls-carta" role="note"></div>
+            <div class="cls-cats" id="cls-cats" role="group" aria-label="Categorías"></div>
+            <div class="retro" id="cls-retro" hidden tabindex="-1">
+              <p class="retro-titulo" id="cls-retro-titulo"></p>
+              <p class="retro-texto" id="cls-retro-texto"></p>
+              <button class="btn btn-primary" id="cls-siguiente" type="button">Siguiente</button>
+            </div>
+          </section>
+
+          <section class="card fin" id="cls-fin" hidden aria-labelledby="cls-fin-titulo" tabindex="-1">
+            <p class="estrellas" id="cls-estrellas" aria-hidden="true"></p>
+            <h2 id="cls-fin-titulo"></h2>
+            <p class="instr" id="cls-fin-texto"></p>
+            <ul class="fin-errores" id="cls-fin-errores"></ul>
+            <button class="btn btn-primary" id="cls-otra" type="button">Jugar otra vez</button>
+          </section>
+
+          <aside class="card guia" aria-labelledby="guia-titulo">
+            <h2 id="guia-titulo">Cómo distinguirlos</h2>
+            <dl class="guia-lista">
+              <dt>Observación</dt><dd>Describe un hecho que se vio o se midió. No explica nada.</dd>
+              <dt>Pregunta</dt><dd>Plantea qué se quiere averiguar, casi siempre la relación entre dos variables.</dd>
+              <dt>Hipótesis</dt><dd>Respuesta tentativa que predice algo y se puede comprobar. Suele tener la forma «si…, entonces…».</dd>
+              <dt>Conclusión</dt><dd>Usa los resultados para decir si la hipótesis se apoya o se rechaza.</dd>
+              <dt>Opinión</dt><dd>Juicio personal o de gusto que no se puede medir ni comprobar.</dd>
+            </dl>
+          </aside>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Los casos del laboratorio y sus datos son inventados; los datos se generan al momento con variación aleatoria, como en un experimento real. Las historias de Fleming y Semmelweis son reales y están simplificadas.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
